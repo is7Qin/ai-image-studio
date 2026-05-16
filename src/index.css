@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --c-canvas: #F0F0E8;
+  --c-paper: #FFFFFF;
+  --c-ink: #000000;
+  --c-mute: #00000099;
+  --c-line: #000000;
+  --c-rule: #000000;
+  --c-hyper: #1D4ED8;
+  --c-signal: #15803D;
+  --c-alert: #DC2626;
+
+  /* RGB channel tokens for Tailwind's <alpha-value> mechanism */
+  --c-canvas-rgb: 240 240 232;
+  --c-paper-rgb: 255 255 255;
+  --c-ink-rgb: 0 0 0;
+  --c-hyper-rgb: 29 78 216;
+  --c-signal-rgb: 21 128 61;
+  --c-alert-rgb: 220 38 38;
+
+  --shadow-card: 4px 4px 0 0 var(--c-rule);
+  --shadow-btn: 2px 2px 0 0 var(--c-rule);
+  --bg-pattern: rgba(0, 0, 0, 0.06);
+  --bg-pattern-style: dot;
+  --paper-inset: none;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Off-black canvas, slightly warmer paper for layering — not pure black */
+  --c-canvas: #0F1112;
+  --c-paper: #17191C;
+  --c-ink: #E8E6DE;     /* off-white with slight warmth, matches canvas tint */
+  --c-mute: #E8E6DEB3;
+  --c-line: #2C2F33;    /* lines/borders are subdued, not bright white */
+  --c-rule: rgba(232, 230, 222, 0.22); /* shadow color — kept faint */
+  /* Brighter accent versions tuned for dark backgrounds */
+  --c-hyper: #6B92F2;
+  --c-signal: #4ADE80;
+  --c-alert: #F87171;
+
+  --c-canvas-rgb: 15 17 18;
+  --c-paper-rgb: 23 25 28;
+  --c-ink-rgb: 232 230 222;
+  --c-hyper-rgb: 107 146 242;
+  --c-signal-rgb: 74 222 128;
+  --c-alert-rgb: 248 113 113;
+
+  --shadow-card: 4px 4px 0 0 var(--c-rule);
+  --shadow-btn: 2px 2px 0 0 var(--c-rule);
+  --bg-pattern: rgba(232, 230, 222, 0.04);
+  --paper-inset: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: Inter, system-ui, sans-serif;
+  background-image: radial-gradient(circle at 1px 1px, var(--bg-pattern) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+/* Dark mode swaps the dot field for a subtle horizontal rule pattern —
+   feels like an architect's grid paper, less noisy than dots on dark. */
+.dark body {
+  background-image: linear-gradient(var(--bg-pattern) 1px, transparent 1px);
+  background-size: 100% 32px;
+}
+
+@layer components {
+  .card-swiss {
+    background: var(--c-paper);
+    border: 2px solid var(--c-line);
+    box-shadow: var(--shadow-card), var(--paper-inset);
+  }
+  .btn-swiss {
+    border: 2px solid var(--c-line);
+    box-shadow: var(--shadow-btn), var(--paper-inset);
+    transition: transform .1s ease-out, box-shadow .1s ease-out;
+  }
+  .btn-swiss:hover { transform: translate(1px, 1px); box-shadow: var(--paper-inset); }
+  .btn-swiss:active { transform: translate(2px, 2px); box-shadow: var(--paper-inset); }
+
+  .input-swiss {
+    @apply rounded-none border-2 p-2.5 font-sans w-full focus:outline-none;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    border-color: var(--c-line);
+  }
+  .input-swiss:focus { box-shadow: 2px 2px 0 0 var(--c-hyper); }
+  .input-swiss::placeholder { color: var(--c-mute); }
+
+  .label-swiss {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.15em];
+    border: 2px solid var(--c-line);
+  }
+  .halftone {
+    background-image: radial-gradient(circle, var(--c-ink) 1.4px, transparent 1.6px);
+    background-size: 8px 8px;
+  }
+  .stripe {
+    background-image: repeating-linear-gradient(135deg, var(--c-ink) 0 2px, transparent 2px 12px);
+  }
+}
+
+/* Hide WebKit number input spinners for cleaner look */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] { -moz-appearance: textfield; }
+
+/* Range input thumb */
+input[type='range'] { accent-color: var(--c-hyper); }
+
+/* Native form controls follow theme */
+.dark select,
+.dark option { background-color: var(--c-paper); color: var(--c-ink); }
+
+/* Selected text — readable in both themes */
+.dark ::selection { background: rgba(107, 146, 242, 0.35); color: #fff; }
+
+/* Masonry */
+.masonry { column-gap: 16px; }
+.masonry-item { break-inside: avoid; margin-bottom: 16px; }
+@media (min-width: 640px)  { .masonry { column-count: 2; } }
+@media (min-width: 1024px) { .masonry { column-count: 3; } }
+@media (min-width: 1536px) { .masonry { column-count: 4; } }
+
+/* Reveal animations */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: revealUp .4s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Subtle pulse for generating state */
+@keyframes pulseInk {
+  0%, 100% { background-color: var(--c-canvas); }
+  50% { background-color: color-mix(in srgb, var(--c-canvas) 92%, var(--c-ink) 8%); }
+}
+.pulsing { animation: pulseInk 1.4s ease-in-out infinite; }

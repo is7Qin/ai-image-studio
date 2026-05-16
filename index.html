@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F0F0E8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1112" media="(prefers-color-scheme: dark)" />
+    <title>AI Image Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html, body { margin: 0; background: #F0F0E8; color: #000; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+      @media (prefers-color-scheme: dark) { html, body { background: #0F1112; color: #E8E6DE; } }
+      #boot-fallback {
+        position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5;
+      }
+      #root:not(:empty) ~ #boot-fallback { display: none; }
+    </style>
+    <script>
+      // Catch any pre-React error and surface it instead of leaving a white screen.
+      window.addEventListener('error', function (e) {
+        var el = document.getElementById('boot-fallback');
+        if (el && document.getElementById('root') && !document.getElementById('root').firstChild) {
+          el.innerHTML = '<div style="max-width:90%;text-align:center"><div style="margin-bottom:8px">// Boot error</div><div style="font-family:monospace;font-size:12px;text-transform:none;letter-spacing:0;opacity:0.8;word-break:break-word">' + (e && e.message ? e.message : 'unknown') + '</div></div>';
+          el.style.opacity = '1';
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot-fallback">// Loading…</div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
